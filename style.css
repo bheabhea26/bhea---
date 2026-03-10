@@ -1,0 +1,144 @@
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+/* BODY */
+body {
+font-family: Arial, sans-serif;
+background-color: #FFC0CB; /* Pink */
+color: #000080; /* Navy text */
+}
+
+/* ========================= */
+/* PRELOADER */
+/* ========================= */
+
+#preloader {
+position: fixed;
+inset: 0;
+background: #FFC0CB;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+z-index: 9999;
+transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+/* Prevent scrolling while loading */
+body:not(.loaded) {
+overflow: hidden;
+}
+
+/* Loader Bar */
+.loader {
+width: 300px;
+height: 10px;
+background: #FFFFFF;
+border-radius: 50px;
+overflow: hidden;
+margin-bottom: 15px;
+}
+
+.progress-bar {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, #000080, #FFFFFF);
+animation: loading 3s ease-in-out forwards;
+}
+
+/* Loading animation */
+@keyframes loading {
+from { width: 0%; }
+to { width: 100%; }
+}
+
+/* Hide preloader */
+body.loaded #preloader {
+opacity: 0;
+visibility: hidden;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header {
+background-color: #ff69b4; /* Hot Pink header */
+padding: 20px;
+text-align: center;
+border-bottom: 2px solid #FFFFFF;
+}
+
+h1 {
+font-size: 36px;
+margin-bottom: 15px;
+color: #FFFFFF;
+}
+
+/* ========================= */
+/* NAVIGATION BUTTONS */
+/* ========================= */
+
+.nav-btn {
+background:rgb(255,228,225); /* Misty Rose with some transparency */
+color: #000000;
+padding: 12px 25px;
+border-radius: 8px;
+text-decoration: none;
+display: inline-block;
+margin: 6px;
+font-weight: bold;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+background: linear-gradient(135deg, #FFFFFF, #FFC0CB);
+color: #000080;
+transform: translateY(-3px);
+box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* ========================= */
+/* SECTION */
+/* ========================= */
+
+section {
+background-color: #FFC0CB;
+padding: 50px 20px;
+margin: 20px auto;
+max-width: 900px;
+border-radius: 10px;
+}
+
+/* Headings */
+h2 {
+font-size: 28px;
+margin: 25px 0 10px 0;
+color: #000080;
+}
+
+/* Paragraph text */
+p {
+font-size: 16px;
+line-height: 1.6;
+margin: 8px 0;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer {
+background-color: #ff69b4;
+padding: 20px;
+text-align: center;
+border-top: 2px solid #FFFFFF;
+margin-top: 30px;
+color: #FFFFFF;
+}

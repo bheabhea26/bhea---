@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhea's Website >-<</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== SECTION PICTURE STYLING ===== */
+.profile-pic-section {
+  display: block;
+  margin: 20px auto;
+  width: 400px; /* Fixed width */
+  height: 400px; /* Fixed height */
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(255,0,127,0.3);
+  transition: transform 0.3s ease, opacity 0.5s ease-in-out;
+  opacity: 1; /* ensure default opacity */
+}
+
+/* FADE CLASS */
+.fade {
+  opacity: 0;
+}
+
+/* Optional: subtle hover zoom */
+.profile-pic-section:hover {
+  transform: scale(1.05);
+}
+
+/* ===== BUTTONS ===== */
+.btn-group {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.btn-group button {
+  background: linear-gradient(135deg, #FF007F, #F4C2C2);
+  color: #fff;
+  padding: 12px 25px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-group button:hover {
+  background: #FF007F;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(255,0,127,0.7);
+}
+
+/* Center section text */
+section, section h2 {
+  text-align: center;
+}
+
+/* ===== FIX STATIONARY LAYOUT ===== */
+body, html {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden; /* prevent horizontal scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Personal Website</h1>
+  <nav>
+    <a href="index.html" class="nav-btn">About Me</a>
+    <a href="achievements.html" class="nav-btn">Achievements</a>
+    <a href="contacts.html" class="nav-btn">Contacts</a>
+    <a href="pictures.html" class="nav-btn">Pictures of Me</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Pictures of Me📷</h2>
+
+  <!-- Centered Picture -->
+ <img alt="Picture of Me" class="profile-pic-section">
+
+  <!-- Buttons to navigate pictures -->
+  <div class="btn-group">
+    <button onclick="prevPic()">⬅ Previous</button>
+    <button onclick="nextPic()">Next ➡</button>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 My Website</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const pictures = [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg"
+  ];
+
+  let current = 0;
+  const img = document.querySelector(".profile-pic-section");
+
+  // Load first image
+  img.src = pictures[current];
+
+  window.nextPic = function () {
+    current++;
+    if (current >= pictures.length) {
+      current = 0;
+    }
+    changePic();
+  };
+
+  window.prevPic = function () {
+    current--;
+    if (current < 0) {
+      current = pictures.length - 1;
+    }
+    changePic();
+  };
+
+  function changePic() {
+    img.classList.add("fade");
+
+    setTimeout(() => {
+      img.src = pictures[current];
+      img.classList.remove("fade");
+    }, 250);
+  }
+
+});
+</script>
+</body>
+</html>
